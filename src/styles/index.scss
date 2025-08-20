@@ -1,0 +1,21 @@
+@use "sass:color";
+
+:root {
+	--brand: #7c3aed;
+	--brand-2: #3b82f6;
+	--text-1: #0f172a;
+	--text-2: #475569;
+}
+
+* { box-sizing: border-box; }
+html, body, #app { height: 100%; }
+body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial; color: var(--text-1); }
+
+a { color: var(--brand-2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.container { width: min(1040px, 92%); margin: 0 auto; }
+
+/* 表单微交互 */
+.el-input__wrapper.is-focus { box-shadow: 0 0 0 1px var(--brand-2) inset !important; }
+.el-button.is-plain:hover { color: #fff; background: var(--brand-2); border-color: var(--brand-2); } 
