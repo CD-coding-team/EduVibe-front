@@ -1,10 +1,10 @@
 <template>
 	<div class="auth">
-		<div class="hero">
-			<h1>EduVibe 学生社区</h1>
-			<p>与同学一起交流、学习、成长</p>
-		</div>
 		<el-card class="panel" shadow="always">
+			<div class="hero">
+				<h1>EduVibe 学生社区</h1>
+				<p>与同学一起交流、学习、成长</p>
+			</div>
 			<div class="panel-header">
 				<el-segmented v-model="mode" :options="[{label:'登录', value:'login'}, {label:'注册', value:'register'}]" size="large" />
 			</div>
@@ -14,7 +14,7 @@
 				<el-segmented v-model="authWay" :options="[{label:'密码', value:'password'}, {label:'验证码', value:'code'}]" />
 			</div>
 
-			<el-form :model="form" :rules="rules" ref="formRef" label-width="72" hide-required-asterisk>
+			<el-form :model="form" :rules="rules" ref="formRef" label-width="60" hide-required-asterisk>
 				<el-form-item :label="channel==='phone' ? '手机号' : '邮箱'" prop="target">
 					<el-input v-model.trim="form.target" :placeholder="channel==='phone' ? '请输入手机号' : '请输入邮箱'" clearable />
 				</el-form-item>
@@ -144,20 +144,24 @@ async function onSubmit() {
 
 <style scoped>
 .auth {
-	height: 100%; display: grid; place-items: center;
-	background: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+	height: 100%; display: flex; justify-content: flex-end; align-items: center;
+	background: url('/bg/loginbg.png') center/cover no-repeat;
 	position: relative;
 }
 .auth::after {
-	content: ''; position: absolute; inset: 0; backdrop-filter: blur(2px); background: rgba(255,255,255,0.6);
+	content: ''; position: absolute; inset: 0; backdrop-filter: blur(2px); background: rgba(255,255,255,0.2);
 }
 .panel {
-	position: relative; z-index: 1; width: 520px; border-radius: 16px;
+	position: relative; z-index: 1; width: 420px; border-radius: 16px; margin-right: calc(4% + 160px); min-height: 460px;
+	display: flex; flex-direction: column; justify-content: flex-start;
+	background: rgba(255,255,255,0.55); backdrop-filter: blur(8px);
+	border: 1px solid rgba(255,255,255,0.6);
+	padding: 24px 32px;
 }
-.panel-header { display: flex; justify-content: center; margin-bottom: 12px; }
-.switches { display: flex; justify-content: space-between; margin: 8px 0 16px; }
-.submit { width: 100%; }
-.hero { position: absolute; top: 8%; left: 50%; transform: translateX(-50%); text-align: center; z-index: 1; color: #111827; }
+.panel-header { display: flex; justify-content: center; margin: 0 0 20px 0; }
+.switches { display: flex; justify-content: space-between; margin: 0 0 24px 0; }
+.submit { width: calc(100% + 60px); margin-left: -60px; }
+.hero { text-align: center; color: #111827; margin: 0 0 32px 0; }
 .hero h1 { margin: 0; font-size: 32px; letter-spacing: 1px; }
 .hero p { margin: 6px 0 14px; color: #374151; }
 </style> 
